@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Works | Fitness Website</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      background: #f7f9fb;
+      color: #222;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+      :root {
+      --primary: #e84444;
+      --secondary: #fff;
+      --bg-main: #f7f7f7;
+      --text-dark: #222;
+      --border-radius: 12px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --spacing-lg: 2em;
+      --spacing: 1em;
+      --accent: #2386f6;
+    }
+    body {
+      margin: 0;
+      background: var(--bg-main);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7em 2em;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 30em;
+    }
+    .logo {
+      width: 150px;
+      margin-right: 1.2em;
+    }
+    .navbar-links {
+      display: flex;
+      gap: 3.5em;
+      align-items: center;
+    }
+    .navbar-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 1em;
+      font-weight: 500;
+      margin-right: 1em;
+      transition: color 0.15s;
+    }
+    .navbar-links a:hover {
+      color: var(--primary);
+    }
+    .register-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      padding: 0.45em 1em;
+      font-size: 1em;
+      margin-left: 0.7em;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: background 0.15s;
+    }
+    .register-btn:hover {
+      background: var(--accent);
+    }
+    .navbar-search {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5em; 
+      width: 400px;
+      height: 8vh;
+      margin: 10px;
+      margin-left: 50%;
+      border-radius: var(--border-radius);
+      padding: 0.1em 0.6em;
+      border: solid 2px black;
+    }
+    .navbar-search input[type="text"] {
+      padding: 0.5em 1em;
+      border-radius: var(--border-radius);
+      border: none;
+      font-size: 1em;
+      background: #f7f7f7;
+      outline: none;
+    }
+    .navbar-search button {
+      background: transparent;
+      border: none;
+      font-size: 1.5em;
+      color: #888;
+      cursor: pointer;
+      margin-left: 0.1em;
+    }
+    .home-icons-bar {
+      position: fixed;
+      top: 2.5em;
+      right: 2.5em;
+      display: flex;
+      align-items: center;
+      gap: 3.2em;
+      z-index: 200;
+      background: transparent;
+    }
+    .home-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 10px #bbb9;
+      cursor: pointer;
+    }
+    .icon-heart, .icon-bell {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: filter 0.2s;
+      position: relative;
+    }
+    .icon-heart svg, .icon-bell svg {
+      display: block;
+      width: 30px;
+      height: 48px;
+      stroke: #111;
+    }
+    .icon-heart:hover svg, .icon-bell:hover svg {
+      stroke: #e84444;
+      filter: drop-shadow(0 0 2px #e84444cc);
+    }
+    /* Dropdown Menu */
+    .dropdown-menu {
+      position: absolute;
+      top: 110%;
+      right: 0;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      min-width: 210px;
+      box-shadow: 0 4px 20px #1112;
+      z-index: 900;
+      font-size: 1.12em;
+      transition: opacity 0.2s;
+      overflow: hidden;
+    }
+    .dropdown-header {
+      font-weight: bold;
+      padding: 1em;
+      border-bottom: 1px solid #eee;
+      background: #fafbfc;
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 1em;
+      color: #111;
+      text-decoration: none;
+      border-bottom: 1px solid #eee;
+      transition: background 0.15s;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover {
+      background: #f7f7fa;
+      color: var(--primary);
+    }
+    /* Notification Popup */
+    .notification-popup {
+      position: absolute;
+      top: 48px;
+      right:0;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 11px;
+      box-shadow: 0 4px 20px #1112;
+      width: 400px;
+      padding: 1.5em 1em;
+      z-index: 900;
+      font-size: 1.08em;
+    }
+    .notify-header {
+      font-weight: bold;
+      margin: 0 0 1em 0;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.5em;
+    }
+    .notify-list { list-style: none; padding:0; margin:0;}
+    .notify-list li { margin-bottom:1em; }
+    /* Responsive Styles */
+    @media (max-width:800px) {
+      .home-icons-bar {
+        top: 1em;
+        right: 1em;
+        gap: 1.2em;
+      }
+      .home-avatar {
+        width: 38px;
+        height: 38px;
+      }
+      .icon-heart svg, .icon-bell svg {
+        width: 27px;
+        height: 27px;
+      }
+      .dropdown-menu {
+        min-width: 140px;
+        font-size: 0.98em;
+      }
+      .notification-popup {
+        width: 97vw;
+      }
+    }
+    .main-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem 2.5rem 1rem;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 500;
+      font-size: 1.10rem;
+      letter-spacing: 0.2px;
+      margin-bottom: 1.9rem;
+      padding-top: 1em;
+    }
+    .center-image {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .center-image img {
+      max-width: 420px;
+      width: 90vw;
+      border-radius: 13px;
+      box-shadow: 0 2px 12px #0001;
+    }
+    .feature-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .feature-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1rem;
+      min-width: 200px;
+    }
+    .feature-radio {
+      display: flex;
+      align-items: center;
+      font-size: 1.05rem;
+    }
+    .feature-radio input[type="radio"] {
+      accent-color: #f33;
+      width: 1.19em;
+      height: 1.19em;
+      margin-right: 0.6em;
+    }
+    .mid-cell {
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .mid-cell input[type="radio"] {
+      accent-color: #f33;
+      margin-right: 0.6em;
+    }
+    /* Four columns section */
+    .workout-row {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 1.4em;
+      flex-wrap: wrap;
+      margin-top: 3em;
+      margin-bottom: 1em;
+      justify-content: space-between;
+    }
+    .workout-col {
+      background: #fff;
+      border-radius: 13px;
+      box-shadow: 0 2px 10px #dde4fa63;
+      padding: 2em 1.2em 1.8em 1.2em;
+      min-width: 220px;
+      max-width: 360px;
+      flex: 1 1 220px;
+      margin-bottom: 1.3em;
+    }
+    .workout-day {
+      font-size: 1.15em;
+      font-weight: 600;
+      margin-bottom: 1.18em;
+      margin-top: 0.1em;
+    }
+    .checklist {
+      list-style: none;
+      margin: 0 0 1.23em 0;
+      padding: 0;
+    }
+    .checklist li {
+      margin-bottom: 0.8em;
+      font-size: 1.06em;
+      display: flex;
+      align-items: flex-start;
+    }
+    .check-success {
+      color: #20b720;
+      font-weight: bold;
+      margin-right: 0.6em;
+      font-size: 1.18em;
+      margin-top: 0.16em;
+    }
+    /* FOOTER */
+     footer {
+  background: #f5f5f5;
+  color: #1a1a1a;
+  padding: 2em 0.6em;
+  font-size: 1.18em;
+  border-top: 2px solid #ccc;
+  margin-top: 2em;
+}
+.footer-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2em;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2em;
+  max-width: 1500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-logo img {
+  width: 140px;
+  height: auto;
+  border-radius: 24px;
+  background: #fff;
+  margin-bottom: 1em;
+}
+.footer-section, .footer-contact {
+  min-width: 160px;
+  max-width: 230px;
+}
+.footer-title {
+  font-weight: 700;
+  font-size: 1.18em;
+  margin-bottom: 1em;
+  color: #111;
+  display: block;
+  letter-spacing: 0.4px;
+}
+.footer-contact {
+  font-size: 1.09em;
+  color: #333;
+  line-height: 1.7;
+  min-width: 210px;
+}
+.footer-bottom {
+  text-align: center;
+  font-size: 1.05em;
+  color: #222;
+  margin-top: 1.8em;
+  padding-bottom: 1em;
+}
+.footer-icons {
+  margin-left: 70.7em;
+}
+.footer-icon {
+  width: 36px;
+  height: 36px;
+  margin: 0 15px;
+  vertical-align: middle;
+  transition: filter 0.15s;
+}
+.footer-icon:hover { filter: grayscale(60%) brightness(0.8); }
+.footer-links {
+  margin-left: 0.2em;
+  color: #333;
+  font-size: 1em;
+  font-weight: 500;
+}
+@media (max-width:950px) {
+  .footer-flex {
+    flex-direction: column;
+    gap: 1.2em;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-section, .footer-contact {
+    max-width: 95vw;
+    margin-bottom: 1em;
+  }
+}
+    @media (max-width: 600px) {
+      .main { flex-direction: column; }
+      .sidebar { width: 100vw; min-height: 60vh; }
+      .grid { grid-template-columns: 1fr; padding: 1em; }
+      .footer { flex-direction: column; padding: 1em; }
+    }
+    @media (max-width: 900px) {
+      .main-container{padding: 2vw 1vw;}
+      .workout-row {flex-direction: column;gap:1em;}
+      .workout-col {max-width:100vw;min-width:0;}
+    }
+    @media (max-width: 540px) {
+      .workout-col { padding: 6vw 2vw; }
+    }
+    /* 🌐 RESPONSIVE DESIGN */
+
+/* -------- Large Tablets & Small Laptops -------- */
+@media (max-width: 1200px) {
+  .navbar-left {
+    gap: 10em;
+  }
+  .navbar-search {
+    width: 320px;
+    margin-left: 25%;
+  }
+  .workout-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* -------- Tablets -------- */
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+  .navbar-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+  .navbar-links {
+    flex-wrap: wrap;
+    gap: 1em;
+  }
+  .navbar-search {
+    width: 90%;
+    margin: 1em auto;
+  }
+  .home-icons-bar {
+    top: 1em;
+    right: 1em;
+    gap: 1.2em;
+  }
+  .home-avatar {
+    width: 45px;
+    height: 45px;
+  }
+  .icon-heart svg, .icon-bell svg {
+    width: 30px;
+    height: 30px;
+  }
+  .main-container {
+    padding: 1em;
+  }
+  .center-image img {
+    max-width: 380px;
+  }
+  .feature-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+  }
+  .workout-row {
+    grid-template-columns: 1fr;
+    gap: 1.5em;
+  }
+  footer {
+    text-align: center;
+  }
+  .footer-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1em;
+  }
+  .footer-icons {
+    margin-left: 0;
+  }
+}
+
+/* -------- Mobiles -------- */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 1em;
+  }
+  .navbar-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8em;
+  }
+  .navbar-search {
+    width: 95%;
+    margin: 1em auto;
+  }
+  h1 {
+    font-size: 1em;
+  }
+  .center-image img {
+    width: 95vw;
+    max-width: 320px;
+  }
+  .feature-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+  .feature-radio {
+    font-size: 0.95em;
+  }
+  .workout-col {
+    width: 100%;
+    padding: 6vw 3vw;
+  }
+  .footer-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-icon {
+    width: 30px;
+    height: 30px;
+    margin: 0 8px;
+  }
+  .footer-logo img {
+    width: 100px;
+  }
+  .footer-bottom {
+    font-size: 0.9em;
+  }
+}
+
+/* -------- Extra Small Phones -------- */
+@media (max-width: 400px) {
+  .navbar-search input {
+    width: 80%;
+  }
+  .register-btn {
+    font-size: 0.9rem;
+    padding: 0.4em 0.8em;
+  }
+  .footer-links {
+    font-size: 0.85em;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="navbar-left">
+    <img class="logo" src="images/logo.png" alt="logo">
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="programme.html">Programs</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="subscription.html">Subscriptions</a>
+      <a href="blog.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+  
+    </div>
+  </div>
+  <!-- add icons here -->
+  <div class="header-icons" style="display: flex; align-items: center; gap: 2em;">
+    <span style="position: relative;">
+      <img class="home-avatar" id="profileIcon" src="images/user profile.png" alt="User">
+      <div id="profileDropdown" class="dropdown-menu" style="display:none;">
+        <div class="dropdown-header">My Accounts</div>
+        <a href="#">Personal Information</a>
+        <a href="#">My program</a>
+        <a href="#">Password Manager</a>
+        <a href="#">Logout</a>
+      </div>
+    </span>
+    <span class="icon-heart">
+      <svg width="48" height="48" fill="none" stroke="#111" stroke-width="4" viewBox="0 0 48 48"><path d="M24 41s-13.4-9.6-17.1-15.1C2 20 2.9 12.7 8.5 10.2c5.1-2.3 9.9.7 11.8 3.4C22.1 11.5 26.9 8 31.9 10.2c5.6 2.5 6.5 9.8 1.6 15.7C37.4 31.4 24 41 24 41z"/></svg>
+    </span>
+    <span class="icon-bell" id="bellIcon" style="position:relative;">
+      <svg width="48" height="48" fill="none" stroke="#111" stroke-width="4" viewBox="0 0 48 48"><path d="M24 44c2.2 0 4-1.8 4-4H20c0 2.2 1.8 4 4 4zm12-8V22c0-7-5-12.3-12-13-7 0.7-12 6-12 13v14H4v2h40v-2h-8zm0 0H12"/></svg>
+      <div id="notificationPopup" class="notification-popup" style="display:none;">
+        <div class="notify-header">Program Notification Messages</div>
+        <ul class="notify-list">
+          <li>1. New program Available</li>
+          <li>New program Alert!</li>
+          <li>Advanced fitnesswellness Techniques is now live.<br>Start learning the latest in worldwide and user flows today.</li>
+        </ul>
+      </div>
+    </span>
+  </div>
+</div>
+
+<div class="navbar-search">
+    <input type="text" placeholder="Search programs">
+    <button type="submit">&#128269;</button>
+</div>
+
+  <div class="main-container">
+    <h1>Daily works</h1>
+    <div class="center-image">
+      <img src="images/Se você está procurando uma maneira de melhorar… 1.png" alt="Daily Guided Workouts">
+    </div>
+    <div class="feature-row">
+      <div class="feature-cell">
+        <label class="feature-radio">
+          <input type="radio" name="prog" id="weeklyRadio" /> Weekly Progress Tracking
+        </label>
+        <label class="feature-radio">
+          <input type="radio" name="prog" id="motivationRadio"/> Motivational Challenges
+        </label>
+      </div>
+      <div class="feature-cell mid-cell">
+        <label class="feature-radio">
+          <input type="radio" name="prog" checked style="accent-color:#e84444"/> Daily Guided Workouts
+        </label>
+      </div>
+      <div class="feature-cell">
+        <label class="feature-radio">
+          <input type="radio" name="prog" id="nutritionRadio" /> Nutrition &amp; Meal Plans
+        </label>
+        <label class="feature-radio">
+          <input type="radio" name="prog" /> Expert Tips &amp; Coaching
+        </label>
+      </div>
+    </div>
+
+    <div class="workout-row">
+      <div class="workout-col">
+        <div class="workout-day">Day 1 – Full Body Burn</div>
+        <ul class="checklist">
+          <li><span class="check-success">&#10004;</span> Warm-up (5 mins cardio)</li>
+          <li><span class="check-success">&#10004;</span> HIIT Full Body Circuit (20 mins)</li>
+          <li><span class="check-success">&#10004;</span> Core Strength (10 mins)</li>
+          <li><span class="check-success">&#10004;</span> Cool Down Stretch (5 mins)</li>
+        </ul>
+      </div>
+      <div class="workout-col">
+        <div class="workout-day">Day 2 – Lower Body Focus</div>
+        <ul class="checklist">
+          <li><span class="check-success">&#10004;</span> Glute Activation (5 mins)</li>
+          <li><span class="check-success">&#10004;</span> Leg Day Workout (Squats, Lunges, Deadlifts – 25 mins)</li>
+          <li><span class="check-success">&#10004;</span> Resistance Band Burnout (10 mins)</li>
+          <li><span class="check-success">&#10004;</span> Recovery Stretch (5 mins)</li>
+        </ul>
+      </div>
+      <div class="workout-col">
+        <div class="workout-day">Day 3 – Active Recovery + Mobility</div>
+        <ul class="checklist">
+          <li><span class="check-success">&#10004;</span> Dynamic Stretching (10 mins)</li>
+          <li><span class="check-success">&#10004;</span> Foam Rolling Routine (10 mins)</li>
+          <li><span class="check-success">&#10004;</span> Guided Breathing / Light Yoga (10 mins)</li>
+        </ul>
+      </div>
+      <div class="workout-col">
+        <div class="workout-day">Day 4 – Upper Body Strength</div>
+        <ul class="checklist">
+          <li><span class="check-success">&#10004;</span> Push-Up Variations (5 mins)</li>
+          <li><span class="check-success">&#10004;</span> Dumbbell Circuit (Shoulders, Back, Arms – 25 mins)</li>
+          <li><span class="check-success">&#10004;</span> Core Blaster (10 mins)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- FOOTER -->
+  <footer>
+  <div class="footer-flex">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="Fitness Center Logo">
+    </div>
+    <div class="footer-section">
+      <span class="footer-title">About Us</span>
+      Who We Are<br>Our Mission<br>How It Works<br>Success<br>Courses
+    </div>
+    <div class="footer-section">
+      <span class="footer-title">Quick Links</span>
+      Browse<br>Packages<br>Categories<br>Support<br>Blog
+    </div>
+    <div class="footer-section">
+      <span class="footer-title">Feature</span>
+      HIIT<br>Strength Yoga<br>Cardio<br>Cycling
+    </div>
+    <div class="footer-contact">
+      <span class="footer-title">Contact & Social</span>
+      123 saik Street, Chennai, TN<br>
+      +91-7867980-688<br>
+      Fitness@fitnesscenter.com
+    </div>
+    <div class="footer-logo">
+      <img src="images/footer logo.png" alt="Dumbbell">
+    </div>
+  </div>
+  <div class="footer-bottom">
+  
+    <span class="footer-icons">  Follow Us On :
+      <a href="#"><img src="images/youtube.webp" class="footer-icon"></a>
+      <a href="#"><img src="images/Google__G__logo.svg.webp" class="footer-icon"></a>
+      <a href="#"><img src="images/Facebook-Logosu.png" class="footer-icon"></a>
+      <a href="#"><img src="images/twitter.png" class="footer-icon"></a>
+    </span>
+    <br>
+    &copy; 2025 Fitness center. All rights reserved.<br>
+    <span class="footer-links">Terms & Conditions | <b>Privacy Policy</b></span>
+  </div>
+</footer>
+  <script>
+     document.getElementById('motivationRadio').addEventListener('change', function(e) {
+    if (this.checked) {
+      window.location.href = 'motivational.html';
+    }
+  });
+
+  document.getElementById('nutritionRadio').addEventListener('change', function(e) {
+    if (this.checked) {
+      window.location.href = 'nutrition.html';
+    }
+  });
+  document.getElementById('weeklyRadio').addEventListener('change', function(e) {
+    if (this.checked) {
+      window.location.href = 'tracking.html';
+    }
+  });
+  // Profile dropdown
+  const profileIcon = document.getElementById('profileIcon');
+  const profileDropdown = document.getElementById('profileDropdown');
+  profileIcon.onclick = function(e) {
+    e.stopPropagation();
+    profileDropdown.style.display = profileDropdown.style.display === "block" ? "none" : "block";
+  };
+  document.addEventListener('click', function(event) {
+    if (profileDropdown.style.display === "block" && !profileDropdown.contains(event.target) && event.target !== profileIcon) {
+      profileDropdown.style.display = "none";
+    }
+  });
+
+  // Bell popup
+  const bellIcon = document.getElementById('bellIcon');
+  const notificationPopup = document.getElementById('notificationPopup');
+  bellIcon.onclick = function(e) {
+    e.stopPropagation();
+    notificationPopup.style.display = notificationPopup.style.display === "block" ? "none" : "block";
+  };
+  document.addEventListener('click', function(event) {
+    if (notificationPopup.style.display === "block" && !notificationPopup.contains(event.target) && event.target !== bellIcon) {
+      notificationPopup.style.display = "none";
+    }
+  });
+  </script>
+</body>
+</html>

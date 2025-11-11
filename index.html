@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fitness Center</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #e84444;
+      --secondary: #fff;
+      --bg-main: #f7f7f7;
+      --text-dark: #222;
+      --border-radius: 12px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --spacing-lg: 2em;
+      --spacing: 1em;
+      --accent: #2386f6;
+    }
+    body {
+      margin: 0;
+      background: var(--bg-main);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7em 2em;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 30em;
+    }
+    .logo {
+      width: 150px;
+      margin-right: 1.2em;
+    }
+    .navbar-links {
+      display: flex;
+      gap: 3.5em;
+      align-items: center;
+    }
+    .navbar-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 1em;
+      font-weight: 500;
+      margin-right: 1em;
+      transition: color 0.15s;
+    }
+    .navbar-links a:hover {
+      color: var(--primary);
+    }
+    .register-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      padding: 0.45em 1em;
+      font-size: 1em;
+      margin-left: 0.7em;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: background 0.15s;
+    }
+    .register-btn:hover {
+      background: var(--accent);
+    }
+    .navbar-search {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5em; 
+      width: 400px;
+      height: 8vh;
+      margin: 10px;
+      margin-left: 50%;
+      border-radius: var(--border-radius);
+      padding: 0.1em 0.6em;
+      border: solid 2px black;
+    }
+    .navbar-search input[type="text"] {
+      padding: 0.5em 1em;
+      border-radius: var(--border-radius);
+      border: none;
+      font-size: 1em;
+      background: #f7f7f7;
+      outline: none;
+    }
+    .navbar-search button {
+      background: transparent;
+      border: none;
+      font-size: 1.5em;
+      color: #888;
+      cursor: pointer;
+      margin-left: 0.1em;
+    }
+    .home-icons-bar {
+      position: fixed;
+      top: 2.5em;
+      right: 2.5em;
+      display: flex;
+      align-items: center;
+      gap: 3.2em;
+      z-index: 200;
+      background: transparent;
+    }
+    .home-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 10px #bbb9;
+      cursor: pointer;
+    }
+    .icon-heart, .icon-bell {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: filter 0.2s;
+      position: relative;
+    }
+    .icon-heart svg, .icon-bell svg {
+      display: block;
+      width: 30px;
+      height: 48px;
+      stroke: #111;
+    }
+    .icon-heart:hover svg, .icon-bell:hover svg {
+      stroke: #e84444;
+      filter: drop-shadow(0 0 2px #e84444cc);
+    }
+    /* Dropdown Menu */
+    .dropdown-menu {
+      position: absolute;
+      top: 110%;
+      right: 0;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      min-width: 210px;
+      box-shadow: 0 4px 20px #1112;
+      z-index: 900;
+      font-size: 1.12em;
+      transition: opacity 0.2s;
+      overflow: hidden;
+    }
+    .dropdown-header {
+      font-weight: bold;
+      padding: 1em;
+      border-bottom: 1px solid #eee;
+      background: #fafbfc;
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 1em;
+      color: #111;
+      text-decoration: none;
+      border-bottom: 1px solid #eee;
+      transition: background 0.15s;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover {
+      background: #f7f7fa;
+      color: var(--primary);
+    }
+    /* Notification Popup */
+    .notification-popup {
+      position: absolute;
+      top: 48px;
+      right:0;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 11px;
+      box-shadow: 0 4px 20px #1112;
+      width: 400px;
+      padding: 1.5em 1em;
+      z-index: 900;
+      font-size: 1.08em;
+    }
+    .notify-header {
+      font-weight: bold;
+      margin: 0 0 1em 0;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.5em;
+    }
+    .notify-list { list-style: none; padding:0; margin:0;}
+    .notify-list li { margin-bottom:1em; }
+    /* Responsive Styles */
+    @media (max-width:800px) {
+      .home-icons-bar {
+        top: 1em;
+        right: 1em;
+        gap: 1.2em;
+      }
+      .home-avatar {
+        width: 38px;
+        height: 38px;
+      }
+      .icon-heart svg, .icon-bell svg {
+        width: 27px;
+        height: 27px;
+      }
+      .dropdown-menu {
+        min-width: 140px;
+        font-size: 0.98em;
+      }
+      .notification-popup {
+        width: 97vw;
+      }
+    }
+
+ .hero-section {
+  min-height: 100vh;
+  background: url(images/hero\ img.png) center center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(24, 30, 32, 0.38); /* subtle dark overlay for readability */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-content {
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  color: #fff;
+  padding: 2em 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 0.19em;
+}
+.hero-subtitle {
+  font-size: 2.6rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 1.7em;
+}
+.hero-actions {
+  display: flex;
+  gap: 1em;
+  justify-content: center;
+  margin-bottom: 1.7em;
+}
+.hero-btn {
+  font-size: 1.3em;
+  padding: 0.62em 2em;
+  border-radius: 17px;
+  font-weight: 700;
+  margin: 0 0.1em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #0002;
+  transition: background 0.18s, color 0.18s;
+}
+.hero-btn.main {
+  background: #e84444;
+  color: #fff;
+}
+.hero-btn.outline {
+  color: #fff;
+  background: transparent;
+  border: 2.2px solid #fff;
+  display: flex;
+  align-items: center;
+}
+.hero-btn .arrow {
+  margin-left: .9em;
+  font-size: 1.25em;
+  display: inline-block;
+}
+.hero-avatars-row {
+  display: flex;
+  align-items: center;
+  gap: 2.5em;
+  margin-bottom: 2.2em;
+  justify-content: center;
+}
+.hero-avatars {
+  display: flex;
+  align-items: center;
+}
+.hero-avatars img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  margin-right: -17px;
+  z-index: 1;
+  box-shadow: 0 2px 6px #3334;
+}
+.avatar-plus {
+  width: 50px;
+  height: 50px;
+  background: #e84444;
+  color: #fff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.3em;
+  font-weight: 700;
+  margin-left: 0.5em;
+  margin-right: 0.7em;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px #4442;
+}
+.hero-rating {
+  color: #fff;
+  text-align: left;
+  margin-left: 0.7em;
+}
+.rating-top {
+  font-size: 1.32em;
+  font-weight: 600;
+}
+.rating-bottom {
+  font-size: 0.98em;
+  color: #e0e5ed;
+}
+.hero-desc {
+  margin-top: 1.8em;
+  font-size: 1.62em;
+  background: rgba(24,30,32,0.3);
+  padding: 0.8em 1.3em;
+  border-radius: 18px;
+  display: inline-block;
+  max-width: 850px;
+  text-shadow: 0 1px 12px #111;
+}
+@media (max-width:900px) {
+  .hero-title { font-size: 2.6em; }
+  .hero-subtitle { font-size: 1.6em; }
+  .hero-content { max-width: 97vw; }
+  .hero-avatars img { width: 41px; height: 41px; }
+  .avatar-plus { width: 31px; height: 31px; font-size: 1.29em; }
+  .hero-rating { font-size: 0.9em; }
+  .hero-desc { font-size: 1em; }
+}
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      font-weight: bold;
+      margin: 2.2em 0 1em 0;
+      font-size: 1.2em;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+    }
+    /* Why Choose Us */
+   .features-title {
+  text-align: center;
+  font-size: 2.4em;
+  margin: 1.2em 0 2em 0;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 1px;
+}
+.features-row {
+  display: flex;
+  justify-content: center;
+  gap: 2.8em;
+  flex-wrap: wrap;
+  margin-bottom: 2.7em;
+}
+.feature-card {
+  background: #fff;
+  border-radius: 17px;
+  box-shadow: 6px 9px 23px rgba(0,0,0,0.11);
+  width: 260px;
+  min-width: 180px;
+  padding: 1.2em 0 1em 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.2em;
+  transition: box-shadow 0.19s;
+}
+.feature-card img {
+  width: 170px;
+  height: 184px;
+  object-fit: cover;
+  border-radius: 11px;
+  box-shadow: 0 1px 17px #eee;
+  margin-bottom: 1.1em;
+}
+.feature-name {
+  font-size: 1.18em;
+  font-weight: 500;
+  color: #111;
+  margin-top: 0.1em;
+  text-align: center;
+}
+@media (max-width:1000px) {
+  .features-row {
+    flex-direction: column;
+    gap: 2em;
+    align-items: center;
+  }
+  .feature-card {
+    width: 98vw;
+    min-width: 0;
+    max-width: 400px;
+  }
+}
+
+    /* About */
+    .about-section {
+  background: #f8f8fa;
+  width: 100%;
+  margin-bottom: 2em;
+  padding: 1.2em 0;
+}
+.about-row {
+  display: flex;
+  max-width: 1450px;
+  margin: 0 auto;
+  align-items: center;
+  gap: 2.7em;
+  background: #f8f8fa;
+  padding: 2em 2em;
+  border-radius: 12px;
+}
+.about-img {
+  width: 630px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #ddd;
+  background: #fff;
+}
+.about-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.about-title {
+  font-size: 2.7em;
+  color: #111;
+  font-weight: bold;
+  margin-bottom: 0.8em;
+  text-align: left;
+}
+.about-desc {
+  font-size: 2em;
+  line-height: 1.22;
+  color: #222;
+  margin-top: 0.3em;
+  text-align: left;
+}
+@media (max-width:950px) {
+  .about-row {
+    flex-direction: column;
+    padding: 1.2em 0.3em;
+    gap: 1.2em;
+  }
+  .about-img {
+    width: 98vw;
+    height: 260px;
+  }
+  .about-title {
+    font-size: 2em;
+    text-align: center;
+  }
+  .about-desc {
+    font-size: 1.2em;
+    text-align: center;
+  }
+}
+
+    /* Programs */
+   .programs-title {
+  text-align: center;
+  font-size: 2.4em;
+  margin: 1.2em 0 1.6em 0;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 1px;
+}
+.programs-row {
+  display: flex;
+  gap: 2.6em;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3.9em;
+}
+.program-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 5px 8px 18px rgba(0,0,0,0.12);
+  width: 330px;
+  min-width: 220px;
+  padding: 1.2em 1.2em 1.8em 1.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.7em;
+  position: relative;
+}
+.program-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.program-title {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: #222;
+}
+.program-heart {
+  color: #e84444;
+  font-size: 1.16em;
+  background: #fff;
+  border-radius: 6px;
+  border: 1.5px solid #f1f1f1;
+  padding: 0.22em 0.5em;
+}
+.program-duration {
+  width: 100%;
+  text-align: left;
+  font-size: 1.09em;
+  color: #222;
+  margin: 0.5em 0 0.7em 0;
+}
+.program-img {
+  width: 90%;
+  max-width: 230px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 2px 14px #eee;
+  margin-bottom: 1.1em;
+}
+.program-info {
+  width: 100%;
+  margin-bottom: 1.1em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 1.15em;
+}
+.feature {
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 0.27em;
+}
+.trainer {
+  color: #e84444;
+  margin-bottom: 0.16em;
+}
+.price {
+  color: #e84444;
+  margin-bottom: 0.18em;
+}
+.program-action {
+  width: 97%;
+  background: #111;
+  color: #fff;
+  font-size: 1.17em;
+  font-weight: 500;
+  border: none;
+  border-radius: 10px;
+  padding: 0.9em 0;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top:0.9em;
+  box-shadow: 0 2px 10px #eee;
+}
+.program-action:hover {
+  background: #e84444;
+}
+@media (max-width:950px) {
+  .programs-row {
+    flex-direction: column;
+    gap: 2em;
+    align-items: center;
+  }
+  .program-card {
+    width: 97vw;
+    min-width: 220px;
+    max-width: 390px;
+  }
+}
+
+    /* Subscription Cards */
+   .subscriptions-title {
+  text-align: center;
+  font-size: 2.4em;
+  margin: 1.2em 0 1.4em 0;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 1px;
+}
+.subscriptions-row {
+  display: flex;
+  gap: 4em;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 4em;
+}
+.sub-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 4px 6px 16px rgba(0,0,0,0.09);
+  width: 340px;
+  min-width: 240px;
+  padding: 2.2em 1.6em 2em 1.6em;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 2em;
+  position: relative;
+}
+.sub-title {
+  font-size: 2em;
+  font-weight: 600;
+  margin-bottom: 0.2em;
+}
+.sub-price {
+  color: #838383;
+  font-size: 1.7em;
+  font-weight: 500;
+  margin-bottom: 0.9em;
+}
+.sub-price.premium {
+  color: #2386f6;
+}
+.sub-price.standard {
+  color: #e84444;
+}
+.plan-badge {
+  display: block;
+  padding: 0.5em 1.2em;
+  font-size: 1.1em;
+  border-radius: 6px;
+  font-weight: 500;
+  margin-bottom: 1.3em;
+  text-align: center;
+  background: #e84444;
+  color: #fff;
+}
+.plan-badge.trial {
+  background: #2386f6;
+}
+.plan-badge.no-trial {
+  background: #111;
+}
+ul {
+  margin: 0 0 2.5em 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+}
+ul li {
+  font-size: 1.07em;
+  margin-bottom: 0.8em;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  color: #222;
+}
+.icon-check {
+  color: #3bb85e;
+  font-weight: bold;
+  font-size: 1.25em;
+}
+.icon-cross {
+  color: #e84444;
+  font-weight: bold;
+  font-size: 1.25em;
+}
+.sub-actions {
+  display: flex;
+  gap: 1em;
+  width: 100%;
+  justify-content: flex-start;
+}
+.sub-action {
+  background: #e84444;
+  color: #fff;
+  font-size: 1.09em;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7em 2.2em;
+  cursor: pointer;
+  transition: background 0.13s, color 0.13s;
+}
+.sub-action.ghost {
+  background: #fff;
+  color: #333;
+  border: 1px solid #bbb;
+  padding: 0.7em 1.7em;
+}
+.sub-action:hover {
+  background: #2386f6;
+}
+.sub-action.ghost:hover {
+  background: #f3f3f3;
+  color: #e84444;
+}
+
+@media (max-width:900px) {
+  .subscriptions-row {
+    flex-direction: column;
+    gap: 2em;
+    align-items: center;
+  }
+  .sub-card {
+    width: 95vw;
+    min-width: 220px;
+    max-width: 410px;
+  }
+}
+
+   .trainers-title {
+  text-align: center;
+  font-size: 2.3em;
+  margin: 1.2em 0 1.6em 0;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 1px;
+}
+.trainers-row {
+  display: flex;
+  justify-content: center;
+  gap: 2.5em;
+  flex-wrap: wrap;
+  margin-bottom: 3em;
+}
+.trainer-card {
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: 3px 5px 20px rgba(0,0,0,0.10);
+  width: 340px;
+  min-width: 220px;
+  padding: 2em 1em 1.4em 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2em;
+}
+.trainer-photo {
+  width: 95%;
+  max-width: 280px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 24px;
+  margin-bottom: 1.3em;
+  box-shadow: 0 1px 24px #ddd;
+}
+.trainer-name {
+  font-size: 1.55em;
+  font-weight: bold;
+  color: #e84444;
+  margin-bottom: 0.7em;
+  text-align: center;
+}
+.trainer-detail {
+  font-size: 1.08em;
+  color: #222;
+  text-align: left;
+  width: 98%;
+}
+.label {
+  color: #e84444;
+  font-weight: 700;
+  font-size: 1em;
+}
+@media (max-width: 900px) {
+  .trainers-row {
+    flex-direction: column;
+    gap: 2em;
+    align-items: center;
+  }
+  .trainer-card {
+    width: 95vw;
+    min-width: 220px;
+    max-width: 410px;
+  }
+}
+
+    /* FAQ */
+    .faq-section {
+      max-width: 720px;
+      margin: 2em auto;
+      background: #fff;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 1.2em 1em;
+    }
+    .faq-card {
+      border-bottom: 1px solid #eee;
+      padding: 1em 0.2em;
+      cursor: pointer;
+    }
+    .faq-card:last-child {
+      border-bottom: none;
+    }
+    .faq-question {
+      font-weight: 600;
+      font-size: 1.08em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--primary);
+    }
+    .faq-answer {
+      margin-top: 0.7em;
+      color: #444;
+      font-size: 0.97em;
+      display: none;
+      animation: fadeIn .25s;
+    }
+    .faq-card.open .faq-answer {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* Footer */
+  footer {
+  background: #f5f5f5;
+  color: #1a1a1a;
+  padding: 2em 0.6em;
+  font-size: 1.18em;
+  border-top: 2px solid #ccc;
+  margin-top: 2em;
+}
+.footer-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2em;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2em;
+  max-width: 1500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-logo img {
+  width: 140px;
+  height: auto;
+  border-radius: 24px;
+  background: #fff;
+  margin-bottom: 1em;
+}
+.footer-section, .footer-contact {
+  min-width: 160px;
+  max-width: 230px;
+}
+.footer-title {
+  font-weight: 700;
+  font-size: 1.18em;
+  margin-bottom: 1em;
+  color: #111;
+  display: block;
+  letter-spacing: 0.4px;
+}
+.footer-contact {
+  font-size: 1.09em;
+  color: #333;
+  line-height: 1.7;
+  min-width: 210px;
+}
+.footer-bottom {
+  text-align: center;
+  font-size: 1.05em;
+  color: #222;
+  margin-top: 1.8em;
+  padding-bottom: 1em;
+}
+.footer-icons {
+  margin-left: 70.7em;
+}
+.footer-icon {
+  width: 36px;
+  height: 36px;
+  margin: 0 15px;
+  vertical-align: middle;
+  transition: filter 0.15s;
+}
+.footer-icon:hover { filter: grayscale(60%) brightness(0.8); }
+.footer-links {
+  margin-left: 0.2em;
+  color: #333;
+  font-size: 1em;
+  font-weight: 500;
+}
+/* 🌐 RESPONSIVE DESIGN — FITNESS BLOGS PAGE */
+
+/* ---------- Laptop & Large Tablets ---------- */
+@media (max-width: 1200px) {
+  .navbar-left {
+    gap: 10em;
+  }
+  .navbar-search {
+    width: 320px;
+    margin-left: 25%;
+  }
+  .blog-section {
+    gap: 1.8em;
+  }
+}
+
+/* ---------- Tablets (max-width: 900px) ---------- */
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+    padding: 1em;
+  }
+  .navbar-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+  .navbar-links {
+    flex-wrap: wrap;
+    gap: 1em;
+  }
+  .navbar-search {
+    width: 90%;
+    margin: 1em auto;
+  }
+  .home-icons-bar {
+    top: 1em;
+    right: 1em;
+    gap: 1.2em;
+  }
+  .home-avatar {
+    width: 45px;
+    height: 45px;
+  }
+  .icon-heart svg, .icon-bell svg {
+    width: 30px;
+    height: 30px;
+  }
+  .main-container {
+    padding: 1.5em 1em;
+  }
+  .blog-section {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+  }
+  .blog-image {
+    width: 90%;
+    height: auto;
+  }
+  .blog-text {
+    width: 90%;
+    max-width: 100%;
+  }
+  footer {
+    text-align: center;
+  }
+  .footer-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1em;
+  }
+  .footer-icons {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Mobile Devices (max-width: 600px) ---------- */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 1em;
+  }
+  .navbar-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8em;
+  }
+  .navbar-search {
+    width: 95%;
+    margin: 1em auto;
+  }
+
+  h1 {
+    font-size: 1em;
+  }
+  .subtitle {
+    font-size: 0.95em;
+  }
+
+  .blog-section {
+    flex-direction: column;
+    gap: 1em;
+  }
+  .blog-image {
+    width: 100%;
+    max-width: 330px;
+  }
+  .blog-text {
+    width: 100%;
+  }
+
+  .footer-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-icon {
+    width: 30px;
+    height: 30px;
+    margin: 0 8px;
+  }
+  .footer-logo img {
+    width: 100px;
+  }
+  .footer-bottom {
+    font-size: 0.9em;
+  }
+}
+
+/* ---------- Extra Small Phones (max-width: 400px) ---------- */
+@media (max-width: 400px) {
+  .navbar-search input {
+    width: 80%;
+  }
+  .register-btn {
+    font-size: 0.9rem;
+    padding: 0.4em 0.8em;
+  }
+  .footer-links {
+    font-size: 0.85em;
+  }
+  .footer-icons {
+    font-size: 0.85em;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="navbar-left">
+    <img class="logo" src="images/logo.png" alt="logo">
+    <div class="navbar-links">
+      <a href="#homeIconBar" id="homeLink">Home</a>
+      <a href="programme.html">Programs</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="subscription.html">Subscriptions</a>
+      <a href="blog.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </div>
+</div>
+<div class="navbar-search">
+    <input type="text" placeholder="Search programs">
+    <button type="submit">&#128269;</button>
+</div>
+
+<!-- HOME PAGE ICON BAR -->
+<div class="home-icons-bar" id="homeIconsBar" style="display: none;">
+  <span style="position: relative;">
+    <img class="home-avatar" id="profileIcon" src="images/user profile.png" alt="User">
+    <div id="profileDropdown" class="dropdown-menu" style="display:none;">
+      <div class="dropdown-header">My Accounts</div>
+      <a href="#">Personal Information</a>
+      <a href="#">My program</a>
+      <a href="#">Password Manager</a>
+      <a href="#">Logout</a>
+    </div>
+  </span>
+  <span class="icon-heart">
+    <svg width="48" height="48" fill="none" stroke="#111" stroke-width="4" viewBox="0 0 48 48"><path d="M24 41s-13.4-9.6-17.1-15.1C2 20 2.9 12.7 8.5 10.2c5.1-2.3 9.9.7 11.8 3.4C22.1 11.5 26.9 8 31.9 10.2c5.6 2.5 6.5 9.8 1.6 15.7C37.4 31.4 24 41 24 41z"/></svg>
+  </span>
+  <span class="icon-bell" id="bellIcon" style="position:relative;">
+    <svg width="48" height="48" fill="none" stroke="#111" stroke-width="4" viewBox="0 0 48 48"><path d="M24 44c2.2 0 4-1.8 4-4H20c0 2.2 1.8 4 4 4zm12-8V22c0-7-5-12.3-12-13-7 0.7-12 6-12 13v14H4v2h40v-2h-8zm0 0H12"/></svg>
+    <div id="notificationPopup" class="notification-popup" style="display:none;">
+      <div class="notify-header">Program Notification Messages</div>
+      <ul class="notify-list">
+        <li>1. New program Available</li>
+        <li>New program Alert!</li>
+        <li>Advanced fitnesswellness Techniques is now live.<br>Start learning the latest in worldwide and user flows today.</li>
+      </ul>
+    </div>
+  </span>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1 class="hero-title">Transform Your Body</h1>
+      <h2 class="hero-subtitle">Lead Your Life</h2>
+      <div class="hero-actions">
+        <button class="hero-btn main">Start Journey</button>
+        <button class="hero-btn outline">Enquiry <span class="arrow">&#8594;</span></button>
+      </div>
+      <div class="hero-avatars-row">
+        <div class="hero-avatars">
+          <img src="images/avatar 1.png" alt="">
+          <img src="images/avatar2.png" alt="">
+          <img src="images/avatar 3.png" alt="">
+          <img src="images/avatar4.png" alt="">
+          <img src="images/avatar 5.png" alt="">
+          <span class="avatar-plus">+</span>
+        </div>
+        <div class="hero-rating">
+          <div class="rating-top">4.9k Ratings+</div>
+          <div class="rating-bottom">Trusted by 50k customers</div>
+        </div>
+      </div>
+      <div class="hero-desc">
+        A personalized fitness journey designed to help you build strength burn fat and boost confidence — with expert trainers proven programs and real results.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<div class="features-title">Why Choose Us</div>
+<div class="features-row">
+  <div class="feature-card">
+    <img src="images/why chose 1.png" alt="Expert Trainers">
+    <div class="feature-name">Expert Trainers</div>
+  </div>
+  <div class="feature-card">
+    <img src="images/why choose2.png" alt="Flexible Options">
+    <div class="feature-name">Flexible Options</div>
+  </div>
+  <div class="feature-card">
+    <img src="images/why 3.png" alt="Cutting-EdgeTracking">
+    <div class="feature-name">Cutting-EdgeTracking</div>
+  </div>
+  <div class="feature-card">
+    <img src="images/why 4.png" alt="Community Support">
+    <div class="feature-name">Community Support</div>
+  </div>
+</div>
+
+
+<!-- ABOUT US -->
+<div class="about-section">
+  <div class="about-row">
+    <img class="about-img" src="images/about us.png" alt="About Us Photo">
+    <div class="about-details">
+      <div class="about-title">About us</div>
+      <div class="about-desc">
+        we’re passionate about helping you become the strongest version of yourself With certified trainers science-backed programs and a community that motivates you every step of the way we make fitness simple accessible and effective — for everyone.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POPULAR PROGRAMS -->
+<div class="programs-title">Popular Programs</div>
+<div class="programs-row">
+  <!-- Yoga for Beginners -->
+  <div class="program-card">
+    <div class="program-header">
+      <span class="program-title">Yoga for Beginners</span>
+      <span class="program-heart">&#9829;</span>
+    </div>
+    <div class="program-duration">6 weeks</div>
+    <img class="program-img" src="images/avatar 5.png" alt="Yoga Program">
+    <div class="program-info">
+      <span class="feature">Improve Flexibility</span>
+      <span class="trainer">Trainer : Thompson</span>
+      <span class="price">Rupees:2500/Month</span>
+    </div>
+    <button class="program-action">Start now</button>
+  </div>
+  <!-- HIIT & Cross fit -->
+  <div class="program-card">
+    <div class="program-header">
+      <span class="program-title">HIIT & Cross fit</span>
+      <span class="program-heart">&#9829;</span>
+    </div>
+    <div class="program-duration">6 weeks</div>
+    <img class="program-img" src="images/program 2.png" alt="HIIT Program">
+    <div class="program-info">
+      <span class="feature">Improve Flexibility</span>
+      <span class="trainer">Trainer : Thompson</span>
+      <span class="price">Rupees:2500/Month</span>
+    </div>
+    <button class="program-action">Start now</button>
+  </div>
+  <!-- Nutrition for beginners -->
+  <div class="program-card">
+    <div class="program-header">
+      <span class="program-title">Nutrition for beginners</span>
+      <span class="program-heart">&#9829;</span>
+    </div>
+    <div class="program-duration">6 weeks</div>
+    <img class="program-img" src="images/avatar 1.png" alt="Nutrition Program">
+    <div class="program-info">
+      <span class="feature">Improve Flexibility</span>
+      <span class="trainer">Trainer : Thompson</span>
+      <span class="price">Rupees:2500/Month</span>
+    </div>
+    <button class="program-action">Start now</button>
+  </div>
+  <!-- Cardio -->
+  <div class="program-card">
+    <div class="program-header">
+      <span class="program-title">Cardio</span>
+      <span class="program-heart">&#9829;</span>
+    </div>
+    <div class="program-duration">6 weeks</div>
+    <img class="program-img" src="images/program 4.png" alt="Cardio Program">
+    <div class="program-info">
+      <span class="feature">Improve Flexibility</span>
+      <span class="trainer">Trainer : Thompson</span>
+      <span class="price">Rupees:2500/Month</span>
+    </div>
+    <button class="program-action">Start now</button>
+  </div>
+</div>
+
+<!-- SUBSCRIPTIONS -->
+<div class="subscriptions-title">Subscription</div>
+<div class="subscriptions-row">
+  <!-- BASIC PLAN -->
+  <div class="sub-card">
+    <div class="sub-title">Basic Plan</div>
+    <div class="sub-price">$7/Mon</div>
+    <div class="plan-badge no-trial">No Free Trail</div>
+    <ul>
+      <li><span class="icon-check">&#10003;</span> Limited Access only</li>
+      <li><span class="icon-cross">&#10007;</span> Group challenges</li>
+      <li><span class="icon-cross">&#10007;</span> All Resources</li>
+      <li><span class="icon-cross">&#10007;</span> Nutrition tracking</li>
+      <li><span class="icon-cross">&#10007;</span> Trainer support</li>
+    </ul>
+    <div class="sub-actions">
+      <button class="sub-action">Subscribe Now</button>
+      <button class="sub-action ghost">View detail</button>
+    </div>
+  </div>
+
+  <!-- PREMIUM PLAN -->
+  <div class="sub-card">
+    <div class="sub-title">Premium Plan</div>
+    <div class="sub-price premium">$39/Mon</div>
+    <div class="plan-badge trial">14 Days Free Trail</div>
+    <ul>
+      <li><span class="icon-check">&#10003;</span> Access to advanced workouts</li>
+      <li><span class="icon-check">&#10003;</span> Group challenges</li>
+      <li><span class="icon-check">&#10003;</span> All Resources</li>
+      <li><span class="icon-check">&#10003;</span> Nutrition tracking</li>
+      <li><span class="icon-check">&#10003;</span> Trainer support</li>
+    </ul>
+    <div class="sub-actions">
+      <button class="sub-action">Subscribe Now</button>
+      <button class="sub-action ghost">View detail</button>
+    </div>
+  </div>
+
+  <!-- STANDARD PLAN -->
+  <div class="sub-card">
+    <div class="sub-title">Standard Plan</div>
+    <div class="sub-price standard">$19/Mon</div>
+    <div class="plan-badge trial">7 Days Free Trail</div>
+    <ul>
+      <li><span class="icon-check">&#10003;</span> Access to advanced workouts</li>
+      <li><span class="icon-check">&#10003;</span> Group challenges</li>
+      <li><span class="icon-cross">&#10007;</span> All Resources</li>
+      <li><span class="icon-cross">&#10007;</span> Nutrition tracking</li>
+      <li><span class="icon-cross">&#10007;</span> Trainer support</li>
+    </ul>
+    <div class="sub-actions">
+      <button class="sub-action">Subscribe Now</button>
+      <button class="sub-action ghost">View detail</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRAINERS -->
+<div class="trainers-title">Our Trainers</div>
+<div class="trainers-row">
+  <div class="trainer-card">
+    <img class="trainer-photo" src="images/trainer 1.png" alt="Emma Thompson">
+    <div class="trainer-name">Emma Thompson</div>
+    <div class="trainer-detail">
+      <span class="label">Specialty:</span> Nutrition & Weight Loss<br>
+      <span class="label">Certifications:</span> ACE Certified Specialist<br>
+      <span class="label">Experience:</span> 7 years in nutrition + training
+    </div>
+  </div>
+  <div class="trainer-card">
+    <img class="trainer-photo" src="images/trainer 2.png" alt="John Carter">
+    <div class="trainer-name">John Carter</div>
+    <div class="trainer-detail">
+      <span class="label">Specialty:</span> Yoga & Mindfulness<br>
+      <span class="label">Certifications:</span> Yoga Alliance RYT-100<br>
+      <span class="label">Experience:</span> 6 Years in holistic wellness
+    </div>
+  </div>
+  <div class="trainer-card">
+    <img class="trainer-photo" src="images/avatar2.png" alt="Sophiya Mart">
+    <div class="trainer-name">Sophiya Mart</div>
+    <div class="trainer-detail">
+      <span class="label">Specialty:</span> Nutrition & Weight Loss<br>
+      <span class="label">Certifications:</span> ACE Certified Specialist<br>
+      <span class="label">Experience:</span> 7 years in nutrition + training
+    </div>
+  </div>
+  <div class="trainer-card">
+    <img class="trainer-photo" src="images/trainer 4.png" alt="David Thompson">
+    <div class="trainer-name">David Thompson</div>
+    <div class="trainer-detail">
+      <span class="label">Specialty:</span> HIIT & Cross fit<br>
+      <span class="label">Certifications:</span> Cross fit level 2 coach<br>
+      <span class="label">Experience:</span> 10 years in functional fitness
+    </div>
+  </div>
+</div>
+
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="section-title">Frequently Asked Questions (FAQ)</div>
+  <div class="faq-card">
+    <div class="faq-question">
+      1. Do I need to be fit before joining?
+      <span>&#9660;</span>
+    </div>
+    <div class="faq-answer">
+      Not at all! Our programs are designed for all levels—from beginners to advanced athletes. Trainers adjust workouts based on your ability.
+    </div>
+  </div>
+  <div class="faq-card">
+    <div class="faq-question">
+      2. What types of classes do you offer?
+      <span>&#9660;</span>
+    </div>
+    <div class="faq-answer">
+      We offer a wide range: HIIT, Strength Training, Yoga, Pilates, CrossFit, Spin, Zumba, Boxing, and more.
+    </div>
+  </div>
+  <div class="faq-card">
+    <div class="faq-question">
+      3. Can I try a class before committing?
+      <span>&#9660;</span>
+    </div>
+    <div class="faq-answer">
+      Yes! We offer a free trial class so you can experience our workouts before signing up.
+    </div>
+  </div>
+  <div class="faq-card">
+    <div class="faq-question">
+      4. What equipment do I need for online classes?
+      <span>&#9660;</span>
+    </div>
+    <div class="faq-answer">
+      Most classes require just a mat and comfortable workout gear. Some strength classes may recommend dumbbells or resistance bands.
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-flex">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="Fitness Center Logo">
+    </div>
+    <div class="footer-section">
+      <span class="footer-title">About Us</span>
+      Who We Are<br>Our Mission<br>How It Works<br>Success<br>Courses
+    </div>
+    <div class="footer-section">
+      <span class="footer-title">Quick Links</span>
+      Browse<br>Packages<br>Categories<br>Support<br>Blog
+    </div>
+    <div class="footer-section">
+      <span class="footer-title">Feature</span>
+      HIIT<br>Strength Yoga<br>Cardio<br>Cycling
+    </div>
+    <div class="footer-contact">
+      <span class="footer-title">Contact & Social</span>
+      123 saik Street, Chennai, TN<br>
+      +91-7867980-688<br>
+      Fitness@fitnesscenter.com
+    </div>
+    <div class="footer-logo">
+      <img src="images/footer logo.png" alt="Dumbbell">
+    </div>
+  </div>
+  <div class="footer-bottom">
+  
+    <span class="footer-icons">  Follow Us On :
+      <a href="#"><img src="images/youtube.webp" class="footer-icon"></a>
+      <a href="#"><img src="images/Google__G__logo.svg.webp" class="footer-icon"></a>
+      <a href="#"><img src="images/Facebook-Logosu.png" class="footer-icon"></a>
+      <a href="#"><img src="images/twitter.png" class="footer-icon"></a>
+    </span>
+    <br>
+    &copy; 2025 Fitness center. All rights reserved.<br>
+    <span class="footer-links">Terms & Conditions | <b>Privacy Policy</b></span>
+  </div>
+</footer>
+
+<script>
+  // Show/hide FAQ
+  document.querySelectorAll('.faq-card').forEach(faq => {
+    faq.addEventListener('click', function() {
+      this.classList.toggle('open');
+    });
+  });
+
+  // Home icons bar show on click Home, hide otherwise
+  const homeIconsBar = document.getElementById('homeIconsBar');
+  document.getElementById("homeLink").addEventListener('click', function(e) {
+    e.preventDefault();
+    homeIconsBar.style.display = 'flex';
+  });
+
+  // Optionally, you might want to hide the icons when clicking anywhere else (not mandatory)
+  document.addEventListener('click', function(event) {
+    const isHomeLink = event.target.id === "homeLink";
+    const insideIcons = homeIconsBar.contains(event.target);
+    if (homeIconsBar.style.display === "flex" && !isHomeLink && !insideIcons) {
+      homeIconsBar.style.display = "none";
+      // Optionally close dropdown and popup too
+      document.getElementById('profileDropdown').style.display = 'none';
+      document.getElementById('notificationPopup').style.display = 'none';
+    }
+  });
+
+  // Profile dropdown
+  const profileIcon = document.getElementById('profileIcon');
+  const profileDropdown = document.getElementById('profileDropdown');
+  profileIcon.onclick = function(e) {
+    e.stopPropagation();
+    profileDropdown.style.display = profileDropdown.style.display === "block" ? "none" : "block";
+  };
+  document.addEventListener('click', function(event) {
+    if (profileDropdown.style.display === "block" && !profileDropdown.contains(event.target) && event.target !== profileIcon) {
+      profileDropdown.style.display = "none";
+    }
+  });
+
+  // Bell popup
+  const bellIcon = document.getElementById('bellIcon');
+  const notificationPopup = document.getElementById('notificationPopup');
+  bellIcon.onclick = function(e) {
+    e.stopPropagation();
+    notificationPopup.style.display = notificationPopup.style.display === "block" ? "none" : "block";
+  };
+  document.addEventListener('click', function(event) {
+    if (notificationPopup.style.display === "block" && !notificationPopup.contains(event.target) && event.target !== bellIcon) {
+      notificationPopup.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>
